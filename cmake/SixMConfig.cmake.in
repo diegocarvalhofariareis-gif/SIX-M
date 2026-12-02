@@ -1,0 +1,86 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+# Dependencies
+find_dependency(Lua 5.4)
+find_dependency(OpenSSL)
+find_dependency(ZLIB)
+find_dependency(ENet)
+find_dependency(Protobuf)
+find_dependency(fmt)
+
+# Include targets
+include("${CMAKE_CURRENT_LIST_DIR}/SixMTargets.cmake")
+
+# Version check
+if(SixM_VERSION VERSION_LESS "@PROJECT_VERSION@")
+    message(WARNING "SixM version mismatch: found ${SixM_VERSION}, expected @PROJECT_VERSION@")
+endif()
+
+# Convenience variables
+set(SIXM_INCLUDE_DIRS "@PACKAGE_PREFIX_DIR@/include")
+set(SIXM_LIBRARY_DIRS "@PACKAGE_PREFIX_DIR@/lib")
+set(SIXM_BINARY_DIRS "@PACKAGE_PREFIX_DIR@/bin")
+set(SIXM_RESOURCE_DIR "@PACKAGE_PREFIX_DIR@/share/sixm/resources")
+set(SIXM_EXAMPLE_DIR "@PACKAGE_PREFIX_DIR@/share/sixm/examples")
+set(SIXM_CONFIG_DIR "@PACKAGE_PREFIX_DIR@/share/sixm/config")
+set(SIXM_DOC_DIR "@PACKAGE_PREFIX_DIR@/share/sixm/docs")
+set(SIXM_SCRIPT_DIR "@PACKAGE_PREFIX_DIR@/share/sixm/scripts")
+
+# Components
+set(SIXM_COMPONENTS "shared;scripting;networking;streaming;security;client;server;launcher")
+
+# Helper function to find SixM resources
+function(sixm_find_resource out_var name)
+    set(paths
+        "${SIXM_RESOURCE_DIR}/${name}"
+        "${SIXM_EXAMPLE_DIR}/${name}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/resources/${name}"
+    )
+    find_path(${out_var} NAMES sixmanifest.lua PATHS ${paths} NO_DEFAULT_PATH)
+endfunction()
+
+# Helper to add a SixM resource target
+function(sixm_add_resource target_name)
+    cmake_parse_arguments(ARG "" "NAME;PATH;DEPENDS" "CLIENT_SCRIPTS;SERVER_SCRIPTS;SHARED_SCRIPTS;FILES;EXPORTS;SERVER_EXPORTS" ${ARGN})
+
+    if(NOT ARG_NAME)
+        set(ARG_NAME ${target_name})
+    endif()
+
+    if(NOT ARG_PATH)
+        set(ARG_PATH ${CMAKE_CURRENT_SOURCE_DIR})
+    endif()
+
+    # Create custom target for resource validation
+    add_custom_target(${target_name}_validate
+        COMMAND ${CMAKE_COMMAND} -E echo "Validating resource ${ARG_NAME}..."
+        COMMAND python3 ${SIXM_SCRIPT_DIR}/validate_resource.py ${ARG_PATH}
+        COMMENT "Validating SixM resource: ${ARG_NAME}"
+    )
+
+    # Install resource
+    install(DIRECTORY ${ARG_PATH}/
+        DESTINATION ${SIXM_RESOURCE_DIR}/${ARG_NAME}
+        FILES_MATCHING
+            PATTERN "*.lua"
+            PATTERN "*.js"
+            PATTERN "*.ts"
+            PATTERN "*.json"
+            PATTERN "*.cfg"
+            PATTERN "*.lua.manifest"
+            PATTERN "*.yft2"
+            PATTERN "*.ydr2"
+            PATTERN "*.ytd2"
+            PATTERN "*.ymt2"
+            PATTERN "*.ymap2"
+            PATTERN "*.ytyp2"
+            PATTERN "*.ynv2"
+            PATTERN "*.rpf2"
+            PATTERN "*.sixm"
+    )
+
+    # Register resource for server
+    set_property(GLOBAL APPEND PROPERTY SIXM_RESOURCES ${ARG_NAME})
+endfunction()

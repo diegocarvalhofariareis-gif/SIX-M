@@ -1,0 +1,57 @@
+{
+  "name": "sixm",
+  "version": "0.1.0",
+  "description": "SixM - GTA VI Multiplayer Framework (FiveM successor for RAGE 9)",
+  "private": true,
+  "scripts": {
+    "build": "cmake --build build --config Release --parallel",
+    "build:debug": "cmake --build build --config Debug --parallel",
+    "configure": "cmake -B build -G \"Visual Studio 17 2022\" -A x64",
+    "configure:linux": "cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release",
+    "clean": "cmake --build build --target clean",
+    "test": "ctest --test-dir build --output-on-failure",
+    "install": "cmake --install build --prefix dist",
+    "package": "cpack --config build/CPackConfig.cmake",
+    "lint:cpp": "clang-tidy -p build $(find core -name '*.cpp' -o -name '*.hpp')",
+    "format:cpp": "clang-format -i $(find core -name '*.cpp' -o -name '*.hpp')",
+    "format:lua": "stylua core/scripting/lua/six.lua resources/**/*.lua",
+    "format:ts": "prettier --write \"**/*.ts\" \"**/*.tsx\"",
+    "dev:server": "node tools/dev-server/index.js",
+    "dev:client": "node tools/dev-client/index.js",
+    "generate:proto": "node tools/scripts/generate-proto.js",
+    "generate:lua": "python3 build/scripts/embed_lua.py core/scripting/lua/six.lua > core/scripting/lua/include/sixm/scripting/lua/six.lua.hpp",
+    "docs": "doxygen Doxyfile",
+    "docs:serve": "python3 -m http.server 8080 -d docs/html"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "ts-node": "^10.9.0",
+    "@types/node": "^20.11.0",
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.0",
+    "stylua": "^0.20.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "gta6",
+    "gta-vi",
+    "multiplayer",
+    "fivem",
+    "ragemp",
+    "altv",
+    "rage-engine",
+    "modding"
+  ],
+  "author": "SixM Project Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sixm-project/SixM.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sixm-project/SixM/issues"
+  },
+  "homepage": "https://sixm.dev"
+}

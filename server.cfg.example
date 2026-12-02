@@ -1,0 +1,132 @@
+# SixM Server Configuration
+# Copy this to server.cfg and modify as needed
+
+# =============================================================================
+# BASIC SETTINGS
+# =============================================================================
+sv_hostname "Meu Servidor SixM RP"
+sv_maxclients 128
+sv_endpoint "0.0.0.0:30120"
+sv_gametype "roleplay"
+sv_mapname "gta6"
+
+# =============================================================================
+# ONESYNC v2 SETTINGS
+# =============================================================================
+onesync on
+onesync_population true
+onesync_infinity false
+
+# =============================================================================
+# RESOURCES
+# =============================================================================
+# System resources (core)
+ensure sixm-core
+ensure spawnmanager
+ensure chat
+ensure mapmanager
+ensure sessionmanager
+ensure basic-gamemode
+
+# Custom resources
+# ensure myresource
+# ensure my-other-resource
+
+# =============================================================================
+# DATABASE
+# =============================================================================
+# SQLite (default, file-based)
+sv_database "sqlite://data/server.db"
+
+# MySQL (uncomment and configure)
+# sv_database "mysql://user:pass@localhost/sixm"
+
+# PostgreSQL (uncomment and configure)
+# sv_database "postgresql://user:pass@localhost/sixm"
+
+# =============================================================================
+# LOGGING
+# =============================================================================
+sv_log_level "info"          # trace, debug, info, warning, error, critical
+sv_log_file "logs/server.log"
+sv_log_console true
+sv_log_rotate true
+sv_log_max_size_mb 10
+sv_log_max_files 5
+
+# =============================================================================
+# SECURITY & ANTI-CHEAT
+# =============================================================================
+sv_anticheat_enabled true
+sv_anticheat_strict false
+sv_script_hook_allowed 0
+sv_native_hook_allowed 0
+sv_enforce_game_build 0
+
+# Resource signing
+sv_resource_signing_required true
+sv_trusted_publishers "sixm-project,verified-publishers"
+
+# =============================================================================
+# VOICE CHAT (OPUS)
+# =============================================================================
+sv_voice_enabled true
+sv_voice_quality 3              # 1-5 (5 = highest)
+sv_voice_channels "proximity,radio,phone"
+sv_voice_max_bitrate 64000
+
+# =============================================================================
+# RCON (Remote Console)
+# =============================================================================
+rcon_password "mude_esta_senha"
+rcon_port 30121
+rcon_bind "0.0.0.0"
+rcon_max_connections 5
+
+# =============================================================================
+# MASTER SERVER / SERVER LIST
+# =============================================================================
+sv_announce true
+sv_master_server "master.sixm.dev"
+sv_master_port 30110
+sv_server_tags "rp,pt-br,whitelisted"
+
+# =============================================================================
+# PERFORMANCE
+# =============================================================================
+sv_tick_rate 50
+sv_thread_pool_size 8
+sv_network_thread_pool 2
+sv_streaming_thread_pool 2
+
+# =============================================================================
+# PLAYER SETTINGS
+# =============================================================================
+sv_player_name_max_length 32
+sv_player_name_min_length 3
+sv_player_steam_required false
+sv_player_license_required true
+sv_player_identifier_type "rockstar"  # rockstar, steam, epic, discord
+
+# =============================================================================
+# ECONOMY / INVENTORY (Resource-dependent)
+# =============================================================================
+# sv_economy_enabled true
+# sv_inventory_weight_system true
+
+# =============================================================================
+# ADVANCED
+# =============================================================================
+# sv_migration_enabled true
+# sv_migration_timeout 30000
+# sv_entity_culling_radius 500.0
+# sv_state_bag_rate_limit 1000
+# sv_rpc_rate_limit 500
+
+# =============================================================================
+# DEVELOPMENT / DEBUG
+# =============================================================================
+# sv_dev_mode false
+# sv_debug_profiler false
+# sv_debug_entity_sync false
+# sv_debug_network false

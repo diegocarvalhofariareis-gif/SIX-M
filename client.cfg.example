@@ -1,0 +1,121 @@
+# SixM Client Configuration
+# Copy this to client.cfg and modify as needed
+
+# =============================================================================
+# GAME DETECTION
+# =============================================================================
+# Auto-detect: steam, epic, rockstar
+# Or specify manually:
+# game_path "C:\Games\GTA VI"
+# game_executable "GTAVI.exe"
+
+# =============================================================================
+# CONNECTION
+# =============================================================================
+# Auto-connect on launch
+# auto_connect "localhost:30120"
+
+# Last connected server (auto-saved)
+# last_server ""
+
+# =============================================================================
+# PLAYER
+# =============================================================================
+player_name "Player"
+# player_identifier ""  # Auto-filled after first login
+
+# =============================================================================
+# GRAPHICS / PERFORMANCE
+# =============================================================================
+# Render scale (0.5 - 2.0)
+# render_scale 1.0
+
+# FPS limit (0 = unlimited)
+# fps_limit 0
+
+# VSync
+# vsync true
+
+# =============================================================================
+# NETWORK
+# =============================================================================
+# Force IPv4/IPv6
+# prefer_ipv4 true
+
+# Proxy (if needed)
+# proxy ""
+# proxy_username ""
+# proxy_password ""
+
+# =============================================================================
+# UI / OVERLAY
+# =============================================================================
+# Show FPS counter
+# show_fps true
+
+# Show network stats
+# show_net_stats false
+
+# Overlay position
+# overlay_x 10
+# overlay_y 10
+
+# =============================================================================
+# DEVELOPMENT
+# =============================================================================
+# dev_mode false
+# dev_console_key "F8"
+# dev_noclip_key "F4"
+
+# =============================================================================
+# CACHE / STORAGE
+# =============================================================================
+# cache_path "cache"
+# max_cache_size_gb 5
+
+# =============================================================================
+# LOGGING
+# =============================================================================
+log_level "info"          # trace, debug, info, warning, error
+log_file "logs/client.log"
+log_console false
+
+# =============================================================================
+# AUDIO
+# =============================================================================
+# voice_enabled true
+# voice_input_device "default"
+# voice_output_device "default"
+# voice_push_to_talk_key "CAPSLOCK"
+# voice_volume 1.0
+
+# =============================================================================
+# HOTKEYS
+# =============================================================================
+# key_open_menu "F1"
+# key_open_chat "T"
+# key_open_console "F8"
+# key_screenshot "F12"
+# key_noclip "F4"
+# key_godmode "F5"
+
+# =============================================================================
+# LANGUAGE / REGION
+# =============================================================================
+language "pt-BR"
+region "BR"
+
+# =============================================================================
+# UPDATES
+# =============================================================================
+update_channel "stable"  # stable, beta, dev
+auto_update true
+check_updates_on_start true
+
+# =============================================================================
+# ADVANCED (Don't modify unless you know what you're doing)
+# =============================================================================
+# game_build_override 0
+# memory_limit_mb 2048
+# streaming_memory_mb 1024
+# shader_cache true
