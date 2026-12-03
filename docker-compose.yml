@@ -1,0 +1,181 @@
+version: '3.8'
+
+# SixM Docker Compose - Local Development Stack
+# Usage: docker-compose up -d
+
+services:
+  # ===========================================================================
+  # SixM Server
+  # ===========================================================================
+  sixm-server:
+    build:
+      context: .
+      target: runtime
+    container_name: sixm-server
+    ports:
+      - "30120:30120"   # Game traffic (UDP/TCP)
+      - "30121:30121"   # RCON
+    volumes:
+      - ./server.cfg:/app/server.cfg:ro
+      - ./resources:/app/resources:ro
+      - ./logs:/app/logs
+      - ./data:/app/data
+      - ./cache:/app/cache
+    environment:
+      - SIXM_SERVER_HOSTNAME=SixM Docker Server
+      - SIXM_SERVER_MAX_CLIENTS=128
+      - SIXM_SERVER_GAMETYPE=roleplay
+      - SIXM_SERVER_DATABASE=sqlite:///app/data/server.db
+      - SIXM_SERVER_RCON_PASSWORD=changeme
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:30121/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # ===========================================================================
+  # SixM Client (Headless for testing)
+  # ===========================================================================
+  sixm-client:
+    build:
+      context: .
+      target: runtime
+    container_name: sixm-client
+    depends_on:
+      - sixm-server
+    environment:
+      - SIXM_CLIENT_SERVER=sixm-server:30120
+      - SIXM_CLIENT_PLAYER_NAME=TestPlayer
+      - SIXM_CLIENT_AUTO_CONNECT=true
+      - SIXM_CLIENT_DEV_MODE=true
+    volumes:
+      - ./client.cfg:/app/client.cfg:ro
+      - ./resources:/app/resources:ro
+      - ./logs:/app/logs
+    profiles:
+      - testing
+
+  # ===========================================================================
+  # SixM Launcher (GUI - requires X11/WSLg)
+  # ===========================================================================
+  sixm-launcher:
+    build:
+      context: .
+      target: runtime
+    container_name: sixm-launcher
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_X11_NO_MITSHM=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ./launcher.cfg:/app/launcher.cfg:ro
+    profiles:
+      - gui
+
+  # ===========================================================================
+  # Development Environment
+  # ===========================================================================
+  sixm-dev:
+    build:
+      context: .
+      target: dev
+    container_name: sixm-dev
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/sixm:cached
+      - vcpkg-cache:/root/.cache/vcpkg
+      - ccache:/root/.ccache
+    working_dir: /sixm
+    environment:
+      - SIXM_DEV=1
+      - VCPKG_ROOT=/opt/vcpkg
+      - CCACHE_DIR=/root/.ccache
+    command: ["powershell", "-NoExit", "-Command", "cd /sixm; Write-Host 'SixM Dev Container Ready' -ForegroundColor Green"]
+
+  # ===========================================================================
+  # Database (Optional - for MySQL/PostgreSQL)
+  # ===========================================================================
+  database:
+    image: mariadb:11
+    container_name: sixm-db
+    environment:
+      - MYSQL_ROOT_PASSWORD=sixm_root
+      - MYSQL_DATABASE=sixm
+      - MYSQL_USER=sixm
+      - MYSQL_PASSWORD=sixm_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    profiles:
+      - db
+
+  # ===========================================================================
+  # Redis (Optional - for session/cache)
+  # ===========================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: sixm-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    profiles:
+      - cache
+
+  # ===========================================================================
+  # Monitoring (Optional)
+  # ===========================================================================
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: sixm-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    profiles:
+      - monitoring
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: sixm-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana:/etc/grafana/provisioning:ro
+    depends_on:
+      - prometheus
+    profiles:
+      - monitoring
+
+# ===========================================================================
+# Volumes
+# ===========================================================================
+volumes:
+  vcpkg-cache:
+  ccache:
+  db-data:
+  redis-data:
+  prometheus-data:
+  grafana-data:
+
+# ===========================================================================
+# Networks
+# ===========================================================================
+networks:
+  default:
+    name: sixm-network
+    driver: bridge

@@ -1,0 +1,49 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@sixm/*": ["core/*"],
+      "@sixm/shared/*": ["core/shared/*"],
+      "@sixm/scripting/*": ["core/scripting/*"],
+      "@sixm/networking/*": ["core/networking/*"],
+      "@sixm/security/*": ["core/security/*"],
+      "@sixm/streaming/*": ["core/streaming/*"],
+      "@sixm/client/*": ["core/client/*"],
+      "@sixm/server/*": ["core/server/*"],
+      "@sixm/launcher/*": ["core/launcher/*"]
+    }
+  },
+  "include": [
+    "core/**/*.ts",
+    "scripts/**/*.ts",
+    "resources/**/*.ts"
+  ],
+  "exclude": [
+    "build",
+    "dist",
+    "node_modules",
+    "vcpkg",
+    "scripts/*.gen.ts"
+  ],
+  "tsBuildInfoFile": "./build/tsconfig.tsbuildinfo"
+}

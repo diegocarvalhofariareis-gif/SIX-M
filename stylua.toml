@@ -1,0 +1,101 @@
+# SixM stylua Configuration
+# Place in project root as stylua.toml
+
+# Indentation
+indent_type = "Spaces"
+indent_width = 4
+continuation_indent_width = 4
+
+# Line length
+column_width = 120
+
+# Quotes
+quote_style = "AutoPreferDouble"
+
+# Trailing comma
+trailing_table_separator = "Smart"
+
+# Spacing
+space_around_table_field_list = true
+space_inside_table_brackets = true
+space_before_function_call_parentheses = false
+space_before_function_open_parentheses = false
+space_inside_function_call_parentheses = false
+space_inside_function_parentheses = false
+space_inside_square_brackets = true
+space_inside_parentheses = true
+
+# Alignment
+align_continuous_assign_statement = true
+align_continuous_rect_table_field = true
+align_array_table = true
+
+# Call arguments
+call_arg_parentheses = "Remove"
+
+# Ignore spaces in function calls
+ignore_spaces_inside_function_call = false
+
+# Chained calls
+chained_call_parentheses = "Remove"
+
+# If/else
+collapse_simple_if_branch = false
+collapse_simple_else_branch = false
+
+# Comments
+comment_dash_count = 2
+comment_prefix_space = true
+
+# Arrays
+force_non_empty_table_newline = false
+force_single_line_table = false
+
+# Strings
+string_quote_style = "Double"
+
+# Globals
+global_definitions = [
+  "Citizen",
+  "Promise",
+  "vector3",
+  "vector4",
+  "json",
+  "debug",
+  "console",
+  "exports",
+  "server_exports",
+  "AddEventHandler",
+  "RemoveEventHandler",
+  "TriggerEvent",
+  "TriggerServerEvent",
+  "RegisterNetEvent",
+  "GetCurrentResourceName",
+  "GetResourceState",
+  "CreateThread",
+  "Wait",
+  "Await",
+  "InvokeFunctionReference",
+  "GetGameTimer",
+  "GetFrameTime",
+  "GetPlayerPed",
+  "GetPlayerName",
+  "GetPlayerServerId",
+  "GetPlayerFromServerId",
+  "DoesEntityExist",
+  "GetEntityCoords",
+  "SetEntityCoords",
+  "GetEntityModel",
+  "SetEntityModel",
+  "InvokeNative",
+  "GetHashKey",
+  "Vdist",
+  "Vdist2",
+  "GetDistanceBetweenCoords"
+]
+
+# Ignore
+ignore_filenames = [
+  "six.lua",
+  "six.ts"
+]

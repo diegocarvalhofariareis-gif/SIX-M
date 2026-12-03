@@ -1,40 +1,144 @@
-# Compiled Lua sources
-luac.out
+# SixM .gitignore
+# ============================================================================
 
-# luarocks build files
-*.src.rock
+# Build directories
+/build/
+/dist/
+/out/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.suo
+*.user
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.VC.opendb
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+*.cmake~
+
+# Compiled binaries
+*.exe
+*.dll
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.obj
+*.o
+*.so
+*.dylib
+*.a
+
+# Package outputs
 *.zip
 *.tar.gz
+*.msi
+*.dmg
+*.deb
+*.rpm
+*.nupkg
 
-# Object files
-*.o
-*.os
-*.ko
-*.obj
-*.elf
+# vcpkg
+/vcpkg/
+/vcpkg_downloads/
+/vcpkg_installed/
 
-# Precompiled Headers
-*.gch
-*.pch
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
-*.def
-*.exp
+# Logs
+/logs/
+*.log
+*.log.*
 
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
+# Temp files
+*.tmp
+*.temp
+*.bak
 
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.coverage
+.tox/
+.venv/
+venv/
+env/
+
+# Node.js
+/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Testing
+/coverage/
+*.gcno
+*.gcda
+*.gcov
+
+# Profiler
+*.profraw
+*.profdata
+
+# Crash dumps
+/crashdumps/
+*.dmp
+*.mdmp
+
+# Cache
+/cache/
+*.cache
+
+# Documentation build
+/docs/html/
+/docs/latex/
+
+# vcpkg ports overlay (local modifications)
+/vcpkg-ports/
+
+# Secrets (never commit!)
+*.pem
+*.key
+*.crt
+*.pfx
+*.p12
+.env
+*.env.local
+
+# Generated files
+/scripts/*.gen.cpp
+/scripts/*.gen.h
+/core/scripting/lua/include/sixm/scripting/lua/six.lua.hpp
+/core/scripting/js/src/six.ts.gen.cpp
+
+# ============================================================================
+# KEEP THESE (do not ignore)
+# ============================================================================
+# !.github/
+# !.vscode/extensions.json
+# !.vscode/settings.json
+# !.vscode/tasks.json
+# !.vscode/launch.json

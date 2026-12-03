@@ -1,0 +1,201 @@
+# SixM Doxygen Configuration
+# Generate with: doxygen Doxyfile
+
+# Project
+PROJECT_NAME           = "SixM"
+PROJECT_NUMBER         = "0.1.0"
+PROJECT_BRIEF          = "GTA VI Multiplayer Framework"
+PROJECT_LOGO           = "assets/sixm_logo.png"
+OUTPUT_DIRECTORY       = "docs"
+CREATE_SUBDIRS         = NO
+
+# Build
+BUILD_DIR              = "build"
+BUILD_DOCS             = YES
+BUILD_EXAMPLES         = YES
+
+# Input
+INPUT                  = core/include core/scripting/lua/include core/scripting/js/include core/networking/include core/security/include core/streaming/include core/client/include core/server/include core/launcher/include
+FILE_PATTERNS          = *.h *.hpp *.hxx *.lua *.ts *.md
+RECURSIVE              = YES
+EXCLUDE                = build dist vcpkg node_modules .git
+EXCLUDE_PATTERNS       = */gen.* */six.lua.hpp */six.ts.gen.*
+EXAMPLE_PATH           = resources/standalone
+EXAMPLE_PATTERNS       = *.lua *.ts *.json
+
+# Source browsing
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+STRIP_CODE_COMMENTS    = YES
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+SOURCE_TOOLTIPS        = YES
+
+# Indexing
+ALPHABETICAL_INDEX     = YES
+COLS_IN_ALPHA_INDEX    = 5
+IGNORE_PREFIX          = sixm_
+
+# HTML
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_FILE_EXTENSION    = .html
+HTML_HEADER            = docs/header.html
+HTML_FOOTER            = docs/footer.html
+HTML_STYLESHEET        = docs/doxygen.css
+HTML_EXTRA_STYLESHEET  =
+HTML_EXTRA_FILES       =
+HTML_COLORSTYLE_HUE    = 220
+HTML_COLORSTYLE_SAT    = 100
+HTML_COLORSTYLE_GAMMA  = 80
+HTML_TIMESTAMP         = YES
+HTML_DYNAMIC_SECTIONS  = YES
+HTML_INDEX_NUM_ENTRIES = 100
+GENERATE_DOCSET        = NO
+DOCSET_FEEDNAME        = "SixM Documentation"
+DOCSET_BUNDLE_ID       = org.sixm.docset
+DOCSET_PUBLISHER_ID    = org.sixm
+DOCSET_PUBLISHER_NAME  = SixM Project
+
+# Search
+SEARCHENGINE           = YES
+SERVER_BASED_SEARCH    = NO
+EXTERNAL_SEARCH        = NO
+SEARCHENGINE_URL       =
+SEARCHDATA_FILE        = searchdata.xml
+EXTERNAL_SEARCH_ID     =
+EXTRA_SEARCH_MAPPINGS  =
+
+# LaTeX
+GENERATE_LATEX         = NO
+LATEX_OUTPUT           = latex
+LATEX_CMD_NAME         = latex
+MAKEINDEX_CMD_NAME     = makeindex
+COMPACT_LATEX          = NO
+PAPER_TYPE             = a4
+EXTRA_PACKAGES         =
+LATEX_HEADER           =
+LATEX_FOOTER           =
+LATEX_EXTRA_STYLESHEET =
+LATEX_EXTRA_FILES      =
+PDF_HYPERLINKS         = YES
+USE_PDFLATEX           = YES
+LATEX_BATCHMODE        = NO
+LATEX_HIDE_INDICES     = NO
+LATEX_SOURCE_CODE      = NO
+LATEX_BIB_STYLE        = plain
+LATEX_TIMESTAMP        = YES
+
+# RTF
+GENERATE_RTF           = NO
+RTF_OUTPUT             = rtf
+COMPACT_RTF            = NO
+RTF_HYPERLINKS         = NO
+
+# Man
+GENERATE_MAN           = NO
+MAN_OUTPUT             = man
+MAN_EXTENSION          = .3
+MAN_LINKS              = NO
+
+# XML
+GENERATE_XML           = NO
+XML_OUTPUT             = xml
+XML_PROGRAMLISTING     = YES
+
+# Docbook
+GENERATE_DOCBOOK       = NO
+DOCBOOK_OUTPUT         = docbook
+
+# AutoGen
+GENERATE_AUTOGEN_DEF   = NO
+
+# Perl
+GENERATE_PERLMOD       = NO
+PERLMOD_OUTPUT         = permod
+PERLMOD_PRETTY         = YES
+PERLMOD_MAKEVAR_PREFIX =
+
+# Preprocessing
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = NO
+SEARCH_INCLUDES        = YES
+INCLUDE_PATH           =
+INCLUDE_FILE_PATTERNS  =
+PREDEFINED             = SIXM_BUILD_CLIENT=1 SIXM_BUILD_SERVER=1 SIXM_BUILD_TOOLS=1 SIXM_BUILD_TESTS=1 SIXM_PLATFORM_WINDOWS=1 SIXM_COMPILER_MSVC=1
+EXPAND_AS_DEFINED      =
+SKIP_FUNCTION_MACROS   = YES
+
+# External
+TAGFILES               =
+GENERATE_TAGFILE       = tags.xml
+ALLEXTERNALS           = NO
+EXTERNAL_GROUPS        = YES
+EXTERNAL_PAGES         = YES
+PERL_PATH              = perl
+
+# Dot
+CLASS_DIAGRAMS         = YES
+MSCGEN_PATH            =
+DIA_PATH               =
+HIDE_UNDOC_RELATIONS   = YES
+HAVE_DOT               = YES
+DOT_NUM_THREADS        = 0
+DOT_FONTNAME           = Helvetica
+DOT_FONTSIZE           = 10
+DOT_FONTPATH           =
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = YES
+GROUP_GRAPHS           = YES
+UML_LOOK               = NO
+UML_LIMIT_NUM_FIELDS   = 10
+TEMPLATE_RELATIONS     = YES
+INCLUDE_GRAPH          = YES
+INCLUDED_BY_GRAPH      = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+GRAPHICAL_HIERARCHY    = YES
+DIRECTORY_GRAPH        = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+DOT_PATH               =
+DOTFILE_DIRS           =
+MSCFILE_DIRS           =
+DIAFILE_DIRS           =
+DOT_GRAPH_MAX_NODES    = 50
+MAX_DOT_GRAPH_DEPTH    = 0
+DOT_TRANSPARENT        = NO
+DOT_MULTI_TARGETS      = NO
+GENERATE_LEGEND        = YES
+DOT_CLEANUP            = YES
+
+# Messages
+QUIET                  = NO
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = YES
+WARN_AS_ERROR          = NO
+WARN_FORMAT            = "$file:$line: $text"
+WARN_LOGFILE           =
+
+# Config
+INPUT_ENCODING         = UTF-8
+OUTPUT_ENCODING        = UTF-8
+FILE_PATTERNS          = *.h *.hpp *.hxx *.c *.cpp *.cxx *.lua *.ts *.md *.json
+RECURSIVE              = YES
+EXCLUDE_SYMLINKS       = NO
+
+# Filters
+FILTER_PATTERNS        = *.lua=scripts/doxygen_lua_filter.py
+FILTER_SOURCE_FILES    = NO
+FILTER_SOURCE_PATTERNS =
+
+# Layout
+LAYOUT_FILE            =
+CITE_BIB_FILES         =
+
+# Templates
+TEMPLATE_DIR           =
+HTML_EXTRA_STYLESHEET  = docs/doxygen_custom.css
